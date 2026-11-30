@@ -117,3 +117,8 @@ test('모든 출처가 실패하면 조용히 넘어가지 않고 오류를 낸�
   await assert.rejects(fetchFeeds([src('a'), src('b')], { now, fetchFn }), /모든 출처/);
   assert.deepEqual(await fetchFeeds([], { now, fetchFn }), []);
 });
+
+test('한국 매체가 자주 쓰는 문장부호 참조를 글자로 바꾼다', () => {
+  // 바꾸지 않으면 검토자가 인용한 "산·학·연"이 원문 "산&middot;학&middot;연"과 달라 멀쩡한 글이 떨어진다.
+  assert.equal(htmlToText('산&middot;학&middot;연 &lsquo;보고회&rsquo; &ldquo;말&rdquo;&hellip; 1&ndash;2 &mdash; 끝'), '산·학·연 ‘보고회’ “말”… 1–2 — 끝');
+});

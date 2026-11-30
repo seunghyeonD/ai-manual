@@ -4,7 +4,10 @@ const UA = 'ai-manual-bot';
 const TIMEOUT_MS = 10_000;
 const MAX_CHARS = 20_000;
 
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', ndash: '–', mdash: '—',
+};
 
 /** 범위를 벗어난 문자 참조는 버린다(String.fromCodePoint는 범위 밖에서 예외를 던진다). */
 const codePoint = (n: number): string => (n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '');
