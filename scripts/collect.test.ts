@@ -125,3 +125,41 @@ test('시험 실행은 수집한 주소를 기록하지 않는다', async () => 
   await runCollect({ sources, newsDir: join(dir, 'news'), blockedFile, today, now, ask: ask(), fetchFn: site([1, 2]), dryRun: true });
   assert.equal(await readFile(blockedFile, 'utf8').catch(() => ''), '');
 });
+
+// --- 자동 검토 ---
+
+const QUOTE = '이 기사는 새로운 인공지능 서비스가 공개되었다는 소식을 길게 다룹니다.';
+/** 검토자. verdict대로 판정하고, failOn이 요약에 들어 있으면 예외. */
+const reviewer = (verdict: 'supported' | 'distorted', throwIt = false): Ask => async () => {
+  if (throwIt) throw new Error('HTTP 529');
+  return { claims: [0, 1, 2, 3].map((line) => ({ line, claim: '주장', quote: QUOTE, verdict, note: '원문과 다름' })), whyItMattersOk: true };
+};
+
+test('검토를 통과한 글만 저장된다', async () => {
+  const newsDir = await tmp();
+  const pass = await runCollect({ sources, newsDir, today, now, ask: ask(), review: reviewer('supported'), fetchFn: site([1]) });
+  assert.equal(pass.written.length, 1);
+  const fail = await runCollect({ sources, newsDir, today, now, ask: ask(), review: reviewer('distorted'), fetchFn: site([2]) });
+  assert.deepEqual(fail.written, []);
+  assert.equal((await mdFiles(newsDir)).length, 1);
+});
+
+test('검토에서 떨어진 글은 주소를 적어 두어 다시 수집하지 않는다', async () => {
+  const dir = await tmp();
+  const blockedFile = join(dir, 'blocked-urls.txt');
+  await runCollect({ sources, newsDir: join(dir, 'news'), blockedFile, today, now, ask: ask(), review: reviewer('distorted'), fetchFn: site([1]) });
+  assert.match(await readFile(blockedFile, 'utf8'), /https:\/\/site\.example\/a1\n/);
+});
+
+test('검토 호출이 실패한 글은 싣지 않고, 다음 날 다시 시도할 수 있게 주소를 적지 않는다', async () => {
+  const dir = await tmp();
+  const blockedFile = join(dir, 'blocked-urls.txt');
+  const { written } = await runCollect({ sources, newsDir: join(dir, 'news'), blockedFile, today, now, ask: ask(), review: reviewer('supported', true), fetchFn: site([1]) });
+  assert.deepEqual(written, []);
+  assert.equal(await readFile(blockedFile, 'utf8').catch(() => ''), '');
+});
+
+test('고른 글이 모두 검토에서 떨어진 것은 고장이 아니다', async () => {
+  const { written } = await runCollect({ sources, newsDir: await tmp(), today, now, ask: ask(), review: reviewer('distorted'), fetchFn: site([1, 2, 3]) });
+  assert.deepEqual(written, []);
+});

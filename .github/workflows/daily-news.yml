@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency: daily-news
 
@@ -17,48 +16,32 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      # 소식은 main에 바로 올리지 않는다. news-review 가지에 쌓고, 사람이 확인해 합친 것만 공개된다.
-      - name: 검토용 가지 준비
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin news-review >/dev/null; then
-            git checkout news-review
-            git merge --no-edit origin/main
-          else
-            git checkout -b news-review
-          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: 수집·요약
+      # 요약한 글은 별도의 AI 검토가 원문과 대조한다. 통과한 글만 파일로 남는다(scripts/lib/review.ts).
+      - name: 수집·요약·검토
         run: npm run collect
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
       # 형식이 깨진 글이 main에 들어가 사이트 빌드를 막는 일이 없게 먼저 빌드해 본다.
       - run: npm run build
-      - name: 검토 요청 올리기
+      # 사람의 승인 없이 바로 공개된다. main에 올리면 1~2분 뒤 사이트에 반영된다.
+      - name: 공개
         if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/content/news blocked-urls.txt
-          git diff --cached --quiet || git commit -m "chore(news): $(TZ=Asia/Seoul date +%F) 검토 대기"
-          git push -u origin news-review
-          if [ -z "$(git diff --name-only origin/main...HEAD -- src/content/news)" ]; then
-            echo "검토할 새 글 없음"
+          if git diff --cached --quiet; then
+            echo "새 글 없음"
             exit 0
           fi
-          if [ -z "$(gh pr list --head news-review --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head news-review \
-              --title "소식 검토 ($(TZ=Asia/Seoul date +%F)부터)" \
-              --body-file .github/news-review.md \
-              || echo "::warning::검토 요청을 자동으로 열지 못했습니다. 이 주소에서 직접 여세요: https://github.com/${{ github.repository }}/compare/main...news-review?expand=1"
-          fi
+          git commit -m "feat(news): $(TZ=Asia/Seoul date +%F) 소식"
+          git pull --rebase origin main
+          git push
