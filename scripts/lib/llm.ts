@@ -151,13 +151,25 @@ const FOREIGN = /[^\P{L}\p{Script=Hangul}\p{Script=Latin}]|[\u00C0-\u00D6\u00D8-
 const POLITE_END = /니다[.!]?$/;
 const text = (v: unknown): string => (typeof v === 'string' ? sanitize(v) : '');
 
-/** 한 건을 요약한다. 재료가 부족하거나 결과가 규칙에 맞지 않으면 null(그 글은 싣지 않는다). */
-export async function summarize(cand: Candidate, body: string | null, ask: Ask, today: string): Promise<NewsItem | null> {
+/**
+ * 한 건을 요약한다. 재료가 부족하거나 결과가 규칙에 맞지 않으면 null(그 글은 싣지 않는다).
+ * retry를 주면 검토에서 떨어진 앞선 요약을 탈락 사유대로 고쳐 쓴다.
+ */
+export async function summarize(
+  cand: Candidate,
+  body: string | null,
+  ask: Ask,
+  today: string,
+  retry?: { item: NewsItem; reasons: string[] },
+): Promise<NewsItem | null> {
   const material = body ?? cand.excerpt;
   if (material.length < MIN_MATERIAL_CHARS) return null;
   let raw: Record<string, unknown>;
   try {
-    const out = await ask(SUMMARIZE_SYSTEM, `출처: ${cand.sourceName}\n원제: ${cand.title}\n\n<article>\n${material}\n</article>`, SUMMARIZE_SCHEMA);
+    const fix = retry
+      ? `\n\n<previous>\n제목: ${retry.item.title}\n${retry.item.summary.map((l, i) => `${i + 1}번 줄: ${l}`).join('\n')}\n의미: ${retry.item.whyItMatters}\n</previous>\n\n<problems>\n${retry.reasons.join('\n')}\n</problems>\n\n<previous>는 앞서 쓴 요약이고, 사실 확인에서 <problems>의 이유로 떨어졌습니다(0번 줄은 제목). 지적된 곳을 <article>에 적힌 대로 고쳐 전체를 다시 씁니다. 누가 말했는지, 범위가 어디까지인지, 확정인지 예정·추정인지를 원문 그대로 지킵니다. 원문으로 뒷받침할 수 없는 문장은 뺍니다.`
+      : '';
+    const out = await ask(SUMMARIZE_SYSTEM, `출처: ${cand.sourceName}\n원제: ${cand.title}\n\n<article>\n${material}\n</article>${fix}`, SUMMARIZE_SCHEMA);
     if (!out || typeof out !== 'object') return null;
     raw = out as Record<string, unknown>;
   } catch (e) {

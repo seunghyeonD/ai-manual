@@ -227,3 +227,15 @@ test('원문에 있는 숫자를 쓴 요약은 싣는다', async () => {
   const made = { ...ok, summary: [...ok.summary.slice(0, 2), '이 기능은 2031년 7월부터 쓸 수 있습니다.'] };
   assert.ok(await summarize(c, body, answer(made), today));
 });
+
+test('검토에서 떨어진 요약을 다시 쓸 때는 앞선 요약과 탈락 사유를 함께 보낸다', async () => {
+  let seen = '';
+  const ask: Ask = async (_s, user) => { seen = user; return ok; };
+  const first = await summarize(c, longBody, answer(ok), today);
+  assert.ok(first);
+  const again = await summarize(c, longBody, ask, today, { item: first, reasons: ['2번 줄 "확정됐다": 원문은 예정이라고만 함'] });
+  assert.ok(again);
+  assert.ok(seen.includes('원문은 예정이라고만 함'));
+  assert.ok(seen.includes(first.summary[0]));
+  assert.ok(seen.includes(longBody));
+});

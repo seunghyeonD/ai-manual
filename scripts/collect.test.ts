@@ -163,3 +163,26 @@ test('고른 글이 모두 검토에서 떨어진 것은 고장이 아니다', a
   const { written } = await runCollect({ sources, newsDir: await tmp(), today, now, ask: ask(), review: reviewer('distorted'), fetchFn: site([1, 2, 3]) });
   assert.deepEqual(written, []);
 });
+
+test('검토에서 떨어진 글은 사유대로 한 번 고쳐 써서 다시 검토받는다', async () => {
+  const newsDir = await tmp();
+  let reviews = 0;
+  let rewrites = 0;
+  const secondTime: Ask = async (...args) => reviewer(++reviews === 1 ? 'distorted' : 'supported')(...args);
+  const counting: Ask = async (system, user, schema) => {
+    if (user.includes('원문과 다름')) rewrites++;
+    return ask()(system, user, schema);
+  };
+  const { written } = await runCollect({ sources, newsDir, today, now, ask: counting, review: secondTime, fetchFn: site([1]) });
+  assert.equal(written.length, 1);
+  assert.equal(rewrites, 1);
+  assert.equal(reviews, 2);
+});
+
+test('고쳐 쓴 글도 떨어지면 더 시도하지 않고 싣지 않는다', async () => {
+  let reviews = 0;
+  const always: Ask = async (...args) => { reviews++; return reviewer('distorted')(...args); };
+  const { written } = await runCollect({ sources, newsDir: await tmp(), today, now, ask: ask(), review: always, fetchFn: site([1]) });
+  assert.deepEqual(written, []);
+  assert.equal(reviews, 2);
+});

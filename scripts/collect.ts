@@ -42,13 +42,23 @@ export async function runCollect(deps: Deps): Promise<{ written: string[] }> {
   for (const cand of picked) {
     try {
       const body = await fetchArticleText(cand.url, { fetchFn });
-      const item = await summarize(cand, body, ask, today);
+      let item = await summarize(cand, body, ask, today);
       if (!item) {
         console.log(`[collect] 건너뜀: ${cand.title}`);
         continue;
       }
       // 사람이 읽어 보지 않고 바로 공개되므로, 원문과 어긋나는 글은 여기서 떨어뜨린다.
-      const reasons = review ? await reviewItem(item, `${cand.title}\n${body ?? cand.excerpt}`, review) : [];
+      const source = `${cand.title}\n${body ?? cand.excerpt}`;
+      let reasons = review ? await reviewItem(item, source, review) : [];
+      if (review && reasons.length) {
+        // 떨어진 글은 사유대로 한 번만 고쳐 쓰고 처음부터 다시 검토한다. 기준은 그대로다.
+        console.log(`[review] 다시 씀: ${item.title}\n${reasons.map((r) => `  - ${r}`).join('\n')}`);
+        const fixed = await summarize(cand, body, ask, today, { item, reasons });
+        if (fixed) {
+          item = fixed;
+          reasons = await reviewItem(item, source, review);
+        }
+      }
       if (reasons.length) {
         rejected++;
         console.log(`[review] 싣지 않음: ${item.title}\n${reasons.map((r) => `  - ${r}`).join('\n')}`);
