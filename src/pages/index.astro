@@ -33,7 +33,7 @@ const cities = Object.keys(wx);
     </script>
     <section class="hero hud">
       <div class="hud-log">
-        <p class="hud-line" style="--i:1"><span>소식 검토</span><b>사람이 확인한 뒤 공개</b></p>
+        <p class="hud-line" style="--i:1"><span>소식 검토</span><b>AI가 원문과 대조한 뒤 공개</b></p>
         {cities.length > 0
           ? <div id="cityrow" data-wx={JSON.stringify(wx)} data-day={forecastDay}>
               <p class="hud-line" style="--i:5"><span><span id="cityname">날씨</span> <button type="button" id="citychange" hidden>바꾸기</button></span><b id="wx" aria-live="polite">지역을 골라 주세요</b></p>
