@@ -53,3 +53,12 @@ https://zdnet.co.kr/view/?no=20261201163421
 https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/
 https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
 https://www.etnews.com/20261201000416
+https://openai.com/index/bringing-dots-to-more-people-in-chatgpt
+https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries
+https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked
+https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/
+https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date
+https://www.etnews.com/20261202000280
+https://www.aitimes.kr/news/articleView.html?idxno=42976
+https://www.aitimes.com/news/articleView.html?idxno=218036
+https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
