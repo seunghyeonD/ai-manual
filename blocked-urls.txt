@@ -72,3 +72,13 @@ https://news.hada.io/topic?id=38313
 https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/
 https://openai.com/index/expanding-our-salesforce-partnership
 https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/
+https://www.etnews.com/20261204000220
+https://news.hada.io/topic?id=38346
+https://www.etnews.com/20261204000261
+https://www.aitimes.kr/news/articleView.html?idxno=43039
+https://www.aitimes.com/news/articleView.html?idxno=218072
+https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/
+https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/
+https://www.aitimes.kr/news/articleView.html?idxno=43030
+https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
+https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming
