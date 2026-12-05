@@ -82,3 +82,6 @@ https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2
 https://www.aitimes.kr/news/articleView.html?idxno=43030
 https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
 https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming
+https://www.aitimes.com/news/articleView.html?idxno=218102
+https://www.aitimes.com/news/articleView.html?idxno=218106
+https://www.aitimes.com/news/articleView.html?idxno=218121
