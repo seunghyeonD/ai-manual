@@ -115,3 +115,12 @@ https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/
 https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/
 https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect
 https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
+https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/
+https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator
+https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/
+https://www.aitimes.kr/news/articleView.html?idxno=43116
+https://www.aitimes.com/news/articleView.html?idxno=218278
+https://www.aitimes.com/news/articleView.html?idxno=218273
+https://www.aitimes.kr/news/articleView.html?idxno=43126
+https://www.etnews.com/20261210000026
+https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/
