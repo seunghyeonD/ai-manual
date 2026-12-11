@@ -124,3 +124,13 @@ https://www.aitimes.com/news/articleView.html?idxno=218273
 https://www.aitimes.kr/news/articleView.html?idxno=43126
 https://www.etnews.com/20261210000026
 https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/
+https://www.etnews.com/20261211000135
+https://www.aitimes.com/news/articleView.html?idxno=218310
+https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/
+https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/
+https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model
+https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/
+https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/
+https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/
+https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/
+https://www.etnews.com/20261211000190
