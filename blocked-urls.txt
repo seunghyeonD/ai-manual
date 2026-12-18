@@ -182,3 +182,11 @@ https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flo
 https://zdnet.co.kr/view/?no=20261217100223
 https://www.etnews.com/20261216000424
 https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/
+https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation
+https://www.aitimes.kr/news/articleView.html?idxno=43269
+https://www.aitimes.kr/news/articleView.html?idxno=43246
+https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/
+https://www.etnews.com/20261217000462
+https://www.aitimes.kr/news/articleView.html?idxno=43276
+https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/
